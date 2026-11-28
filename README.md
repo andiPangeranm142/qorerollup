@@ -16,7 +16,7 @@ credit check.
 
 - Project page: https://build.qorechain.io/p/qorerollup
 - Demo site: https://andipangeranm142.github.io/qorerollup/
-- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 9 settled now; six full cycles including four fresh-account cycles, Merkle-proof
+- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 10 settled now; six full cycles including four fresh-account cycles, Merkle-proof
   withdrawal, six reverted attacks, watchtower, auto-settle). Also on YouTube:
   https://www.youtube.com/watch?v=kd2eNNlbx64
 
