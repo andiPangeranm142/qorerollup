@@ -43,9 +43,10 @@ const depositSteps = usage.steps.filter((s) => s.command === "deposit");
 const deposit = depositSteps[0];
 // v2: withdrawals are Merkle-proof withdrawals (command "merkle-withdraw",
 // no withdrawalId); fall back to the v1 "withdraw" step for old usage logs.
-// There are three of them now (user 0.05 QOR + deployer 0.3 QOR +
-// fresh test account 0.05 QOR): totals must SUM them, and the cycle
-// shows all three.
+// There are seven of them now (user 0.05 QOR + deployer 0.3 QOR +
+// outsider-sim 0.05 QOR + fresh1 0.05 QOR + fresh2 0.05 QOR +
+// fresh3 0.05 QOR + fresh1 0.1 QOR): totals must SUM them, and the cycle
+// shows all seven.
 const withdrawSteps = usage.steps.filter(
   (s) => s.command === "merkle-withdraw" || s.command === "withdraw",
 );

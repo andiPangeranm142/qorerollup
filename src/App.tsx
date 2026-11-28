@@ -450,10 +450,11 @@ export function App() {
     EVIDENCE.batches.some((b) =>
       b.deposits.some((d) => d.tx.toLowerCase() === tx.toLowerCase()),
     );
-  // The three withdrawers so far: the deployer, the independent user
-  // wallet (first Merkle withdrawal, batch #2), and the fresh test
-  // account (fresh-account test, batch #4 — run by the builder, NOT
-  // an independent outsider).
+  // The withdrawers so far: the deployer, the independent user
+  // wallet (first Merkle withdrawal, batch #2), the outsider-simulation
+  // wallet (batch #4, builder-run), and three fresh test accounts
+  // (fresh1 batches #5 and #9, fresh2 batch #6, fresh3 batch #7 —
+  // all builder-run tests, NOT independent outsiders).
   const USER_WALLET = "0x29cb5abd4309b5a83a6a66e95cbda1d88f060d4f";
   const withdrawerLabel = (account: string | null) => {
     if (!account) return "an unknown account";
@@ -678,8 +679,8 @@ export function App() {
         <p>
           Every step below is a real transaction on the Diana testnet, in chronological
           order — the genesis cycle first, then the auto-credit cycle (deposit 0.1 QOR →
-          batch #3 → deployer withdrawal), then four fresh-account cycles (batches #4–#7).
-          Six full cycles in total.
+          batch #3 → deployer withdrawal), then five fresh-account cycles (batches #4–#7
+          and #9). Seven full cycles in total.
         </p>
         <ol className="cycle">
           {cycleSteps.map((step) => {

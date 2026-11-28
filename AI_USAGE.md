@@ -92,9 +92,9 @@ repo was fabricated:
   builder — it is a fresh-account test, not an independent outsider
   test.
 - Since then the rollup has grown to 10 settled batches (batch-0 …
-  batch-9), 8 deposits totalling 0.70 QOR, and 6 Merkle-proof
-  withdrawals totalling 0.55 QOR — all recorded in
-  `deployments/usage.json` (10 `settle` steps, 8 `deposit` steps, 6
+  batch-9), 8 deposits totalling 0.70 QOR, and 7 Merkle-proof
+  withdrawals totalling 0.65 QOR — all recorded in
+  `deployments/usage.json` (10 `settle` steps, 8 `deposit` steps, 7
   `merkle-withdraw` steps) and in the per-batch files under
   `deployments/batches/`. The watchtower re-verifies all 10 batches on a
   schedule (10/10 OK — see `deployments/watchtower-status.json`), and the

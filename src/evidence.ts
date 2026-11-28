@@ -170,7 +170,7 @@ export const EVIDENCE: Evidence = {
   "totals": {
     "batchCount": 10,
     "totalDepositedUqor": "700000",
-    "totalWithdrawnUqor": "550000",
+    "totalWithdrawnUqor": "650000",
     "deployerDepositUqor": "400000",
     "finalStateRoot": "0xdb096255295a103b55945f06a11606f06e52bf84fe2c5411c53fcae2b8bafd74"
   },
@@ -739,6 +739,17 @@ export const EVIDENCE: Evidence = {
         "tx": "0x04d24f6666d34481912f129c45beece1c411fdabd4d344708fc137a03449e6d0",
         "cosmosTx": "B754222FFC3A3F06114187F52E42DB2FAF55C62EEE1A8E6628A1CD0DE4B21A31",
         "block": 10303769
+      },
+      {
+        "at": "2026-11-28T22:43:57.421Z",
+        "amountUqor": "100000",
+        "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
+        "batchId": 9,
+        "leaf": "0x8788a5f4ff02e7c4001fb433866a95f40c4e28811050fad64b084b0f9446fe2a",
+        "proofSteps": 1,
+        "tx": "0x661d353940c0428c404dc3624e207e9a1bb3e06f919b3c922cee35f41ef9dc09",
+        "cosmosTx": "DC8FD28BBBE660DF03D9A221D4AC0BAEE360DB82F0B5630716EA199512A87C89",
+        "block": 10935195
       }
     ],
     "reverts": [
@@ -837,7 +848,7 @@ export const EVIDENCE: Evidence = {
   },
   "watchtower": {
     "latest": {
-      "at": "2026-11-28T18:04:57.101Z",
+      "at": "2026-11-28T22:38:50.968Z",
       "allOk": true,
       "batchCount": 10,
       "decryptCheck": "enabled",
@@ -938,24 +949,21 @@ export const EVIDENCE: Evidence = {
     "publicKeyPrefix": "0x56a1a674b07c58644adc63bb53e2c144"
   },
   "merkleWithdraw": {
-    "at": "2026-11-18T07:50:10.324Z",
-    "batchId": 7,
-    "account": "0xaf9eD7049d664B805bcd866A44bA3cc2725F1Ded",
-    "stateRoot": "0xf564f2855aa9fa1e4bcce04d306dbdac80b9cb456292df4fd10d23f6948cb927",
-    "leaf": "0xdbfb7050a50db4c8b42e5dae7ea06c8192b7fdcb2dbba4309062bf55b262c83e",
+    "at": "2026-11-28T22:43:57.427Z",
+    "batchId": 9,
+    "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
+    "stateRoot": "0xdb096255295a103b55945f06a11606f06e52bf84fe2c5411c53fcae2b8bafd74",
+    "leaf": "0x8788a5f4ff02e7c4001fb433866a95f40c4e28811050fad64b084b0f9446fe2a",
     "proof": [
-      "0xe726f6e9b62a2ed19cefb7e8280e94966712c6e73c202d802a8498af253bf1c0",
-      "0xd3ab855a1fb1bb17df7ae3d5c7ddfc477fe7138f70cebc926416d4f09594a6b2",
-      "0x5b83ecf24e027d2d9c402cbabe355cd8d3fa62271e431e7209ace030df896a31",
-      "0x543ac1ab1217fa417a6b08b43d5caafef864df7cb37c0be23faf422e26a9318c"
+      "0x5cac2ccfa10dbc52fe02df691cd26ef517717f047970d055265d7ad7de164204"
     ],
-    "proofSteps": 4,
-    "amountUqor": "50000",
-    "withdrawnBefore": "0",
-    "withdrawnAfter": "50000",
-    "tx": "0x04d24f6666d34481912f129c45beece1c411fdabd4d344708fc137a03449e6d0",
-    "cosmosTx": "B754222FFC3A3F06114187F52E42DB2FAF55C62EEE1A8E6628A1CD0DE4B21A31",
-    "block": 10303769,
+    "proofSteps": 1,
+    "amountUqor": "100000",
+    "withdrawnBefore": "50000",
+    "withdrawnAfter": "150000",
+    "tx": "0x661d353940c0428c404dc3624e207e9a1bb3e06f919b3c922cee35f41ef9dc09",
+    "cosmosTx": "DC8FD28BBBE660DF03D9A221D4AC0BAEE360DB82F0B5630716EA199512A87C89",
+    "block": 10935195,
     "note": "Merkle-proof withdrawal against a settled batch state root — no sequencer involvement."
   }
 };

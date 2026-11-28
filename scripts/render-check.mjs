@@ -120,15 +120,16 @@ const checks = {
   "no v1 contract": !text.includes("0x96051b69"),
   "no nullifier text": !text.toLowerCase().includes("nullifier"),
   // Live values, read from the chain at render time — update these when a
-  // new batch lands (batch #9 settled 28 Nov 2026: 10 / 0.70 / 0.55).
+  // new batch lands (batch #9 settled 28 Nov 2026; withdrawal #7 29 Nov:
+  // 10 / 0.70 / 0.65, balance 0.05).
   // The batch CARDS below come from the evidence file (10 batches merged).
   "batchCount 10": batchCountValue === "10",
   "last batch id 9": lastBatchValue === "9",
   "10 batch cards": batchCards === 10,
   "total deposited 0.7 QOR": depositedValue === "0.7 QOR",
-  "total withdrawn 0.55 QOR": withdrawnValue === "0.55 QOR",
+  "total withdrawn 0.65 QOR": withdrawnValue === "0.65 QOR",
   "deployer deposit 0.4 QOR": deployerDepositValue === "0.4 QOR",
-  "contract balance 0.15 QOR": contractBalanceValue === "0.15 QOR",
+  "contract balance 0.05 QOR": contractBalanceValue === "0.05 QOR",
   "150 Hardhat tests": text.includes("150 Hardhat tests"),
   "no stale 100 tests": !text.includes("100 tests"),
   "explorer mainnet note": text.includes("defaults to Mainnet") && text.includes("switch to Testnet"),
@@ -158,11 +159,15 @@ const checks = {
   "tamper failed on 8 checks": text.includes("8 independent checks"),
   "merkle-proof withdrawal section": text.includes("Merkle-proof withdrawal"),
   "merkle section shows real data (not placeholder)":
-    text.includes("4 steps") && text.includes("Merkle leaf") && !text.includes("Coming in v2"),
-  "merkle withdraw account is the fresh test account (batch #7 cycle)":
-    text.includes("0xaf9eD7049d664B805bcd866A44bA3cc2725F1Ded") &&
+    text.includes("Merkle leaf") &&
+    text.includes("0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30") &&
+    !text.includes("Coming in v2"),
+  "merkle withdraw account is the fresh test account (batch #9 cycle)":
+    text.includes("0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30") &&
     text.includes("fresh test account") &&
     text.includes("not an independent outsider"),
+  "cycle still lists batch #7 withdrawal":
+    text.includes("batch #7") && text.includes("4-element Merkle proof"),
   "cycle shows the fresh-account withdrawal (honest label)":
     text.includes("fresh test account (builder-run test)"),
   "auto-credit: batch #3 card shows its credited deposit":
