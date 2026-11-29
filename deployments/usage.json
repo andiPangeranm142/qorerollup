@@ -9634,6 +9634,62 @@
       "cosmosTx": "DC8FD28BBBE660DF03D9A221D4AC0BAEE360DB82F0B5630716EA199512A87C89",
       "block": 10935195,
       "receiptStatus": "success"
+    },
+    {
+      "at": "2026-11-28T23:07:33.365Z",
+      "command": "deposit-watcher",
+      "fromBlock": 10934930,
+      "toBlock": 10936173,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-11-28T23:20:02.250Z",
+      "command": "deposit-watcher",
+      "fromBlock": 10936174,
+      "toBlock": 10936691,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-11-28T23:37:36.285Z",
+      "command": "deposit-watcher",
+      "fromBlock": 10936692,
+      "toBlock": 10937417,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-11-29T00:07:33.421Z",
+      "command": "deposit-watcher",
+      "fromBlock": 10937418,
+      "toBlock": 10938650,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
     }
   ]
 }
