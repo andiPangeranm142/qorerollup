@@ -11456,6 +11456,56 @@
       "receiptStatus": "success",
       "enqueuedTinyTx": true,
       "windowOpened": true
+    },
+    {
+      "at": "2026-12-01T05:29:21.070Z",
+      "command": "merkle-withdraw",
+      "note": "Merkle-proof withdrawal against a settled batch state root — no sequencer involvement.",
+      "batchId": 10,
+      "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
+      "balanceUqor": "200000",
+      "amountUqor": "50000",
+      "nonce": 0,
+      "leaf": "0x23ab0996fcb0fd42ae9183736e26731ee22b1c1a5aebf2a035537af7dfdf5dc4",
+      "proof": [
+        "0x7decff41fcad39b9806e87a32588267b2e764bc849e7b7ea78a71ab148139ef4"
+      ],
+      "proofSteps": 1,
+      "stateRoot": "0xc392f01bd6f817c52db9cd98d9e694d171741933915c0b11f6feef203e63b917",
+      "withdrawnBefore": "150000",
+      "withdrawnAfter": "200000",
+      "tx": "0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d",
+      "cosmosTx": "13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3",
+      "block": 11070127,
+      "receiptStatus": "success"
+    },
+    {
+      "at": "2026-12-01T05:36:03.249Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11069753,
+      "toBlock": 11070402,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "750000",
+      "totalDepositedUqor": "750000"
+    },
+    {
+      "at": "2026-12-01T05:37:39.238Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11070403,
+      "toBlock": 11070468,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "750000",
+      "totalDepositedUqor": "750000"
     }
   ]
 }

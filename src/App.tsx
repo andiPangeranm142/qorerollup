@@ -679,8 +679,8 @@ export function App() {
         <p>
           Every step below is a real transaction on the Diana testnet, in chronological
           order — the genesis cycle first, then the auto-credit cycle (deposit 0.1 QOR →
-          batch #3 → deployer withdrawal), then five fresh-account cycles (batches #4–#7
-          and #9). Seven full cycles in total.
+          batch #3 → deployer withdrawal), then six fresh-account cycles (batches #4–#7,
+          #9 and #10). Eight full cycles in total.
         </p>
         <ol className="cycle">
           {cycleSteps.map((step) => {

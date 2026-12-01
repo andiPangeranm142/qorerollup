@@ -4,7 +4,7 @@ A minimal post-quantum rollup on QoreChain — a Protocol Builders entry
 for the QoreChain Developer Fest ("Build Before Q-Day").
 
 **Status:** live on the Diana testnet (v2). Settlement contract
-deployed, 10 batches settled with ML-DSA-87 signatures verified
+deployed, 11 batches settled with ML-DSA-87 signatures verified
 on-chain, L1 deposits flow into rollup balances automatically via the
 deposit watcher (no hand-seeding), a Merkle-proof withdrawal of
 0.3 QOR closed the auto-deposit cycle, four fresh-account
@@ -16,7 +16,7 @@ credit check.
 
 - Project page: https://build.qorechain.io/p/qorerollup
 - Demo site: https://andipangeranm142.github.io/qorerollup/
-- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 10 settled now; seven full cycles including five fresh-account cycles, Merkle-proof
+- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 11 settled now; eight full cycles including six fresh-account cycles, Merkle-proof
   withdrawal, six reverted attacks, watchtower, auto-settle). Also on YouTube:
   https://www.youtube.com/watch?v=kd2eNNlbx64
 
@@ -91,7 +91,7 @@ settles them on the QoreChain Diana testnet with post-quantum security:
   (`keccak256("QoreRollup.receipt", chainid, contract, batchId,
   stateRoot, txDataCommitment)`), emitted in `BatchSettled` and
   re-verified by the watchtower.
-- [x] Watchtower — `npm run watchtower` verifies all 10 batches OK
+- [x] Watchtower — `npm run watchtower` verifies all 11 batches OK
   (signature, state replay, Merkle tree + proofs, receipt, decrypt
   check, genesis-funding cross-check, deposit credit check — every
   credited deposit matched against the on-chain `Deposited` logs,
@@ -202,21 +202,21 @@ explorer links use it). The same hashes are recorded in
 [deployments/usage.json](deployments/usage.json) and
 [deployments/testnet.json](deployments/testnet.json).
 
-Final on-chain state (verified by independent read): `batchCount` 10,
-`totalDeposited` 0.70 QOR, `totalWithdrawn` 0.65 QOR,
+Final on-chain state (verified by independent read): `batchCount` 11,
+`totalDeposited` 0.75 QOR, `totalWithdrawn` 0.70 QOR,
 `withdrawnAmount[deployer]` 300,000 uqor, `withdrawnAmount[user]`
 50,000 uqor, `withdrawnAmount[outsider-sim]` 50,000 uqor,
-`withdrawnAmount[fresh1]` 150,000 uqor (0.05 QOR against batch #5 +
-0.1 QOR against batch #9), `withdrawnAmount[fresh2]` 50,000 uqor,
+`withdrawnAmount[fresh1]` 200,000 uqor (0.05 QOR against batch #5 +
+0.1 QOR against batch #9 + 0.05 QOR against batch #10), `withdrawnAmount[fresh2]` 50,000 uqor,
 `withdrawnAmount[fresh3]` 50,000 uqor,
 `deposits[deployer]` 0.4 QOR, `deposits[each fresh test account]`
-0.05 QOR — except `0xD836…bedb30`, now 0.15 QOR after its third 0.05 QOR
-deposit in batch #9 (29 Nov) — (v2 withdrawals do not touch the L1 deposit
+0.05 QOR — except `0xD836…bedb30`, now 0.20 QOR after its fourth 0.05 QOR
+deposit in batch #10 (1 Dec) — (v2 withdrawals do not touch the L1 deposit
 ledger), contract balance 0.05 QOR. Final rollup balances: deployer 300,000
 uqor, user wallet 60,000, `0x1111…1111` 15,000,
 `0x2222…2222` 10,000, `0x3333…3333` 15,000, each fresh test account
-50,000 — except `0xD836…bedb30` at 150,000 after its third deposit in
-batch #9 — (total 700,000 — conserved from the 0.70 QOR deposited).
+50,000 — except `0xD836…bedb30` at 200,000 after its fourth deposit in
+batch #10 — (total 750,000 — conserved from the 0.75 QOR deposited).
 Solvency: the remaining withdrawable amounts (leaf balance minus
 `withdrawnAmount` per account) total exactly 50,000 uqor — the
 contract's balance.
@@ -252,7 +252,8 @@ picked up without any operator action; every run is recorded in
 `deployments/usage.json`, and the run log is committed to the repo
 daily. The auto-settle job runs on the same pattern every 6 hours —
 see [docs/AUTO_SETTLE.md](docs/AUTO_SETTLE.md) for the schedule and the
-recorded runs.
+recorded runs. Batch #10 (1 Dec 2026) was the first batch settled by a
+scheduled run itself, with no operator involved.
 
 ## How to verify yourself
 
@@ -271,8 +272,8 @@ can be checked independently:
    10303817, 10303828 and 10303835.
 2. **Check the contract state.** Open the settlement contract
    `0xb54a8bd2dfffa9f3b8a23c3b4e663fe31667d708` on the explorer
-   (Testnet): `batchCount` 10, `totalDeposited` 0.70 QOR,
-   `totalWithdrawn` 0.65 QOR, contract balance 0.05 QOR.
+   (Testnet): `batchCount` 11, `totalDeposited` 0.75 QOR,
+   `totalWithdrawn` 0.70 QOR, contract balance 0.05 QOR.
 3. **Re-run the tests.** `npm install && npm test` — 150 tests pass
    (Hardhat; the contract tests run against mock precompiles, the
    off-chain tests use real ML-DSA-87 and ML-KEM-1024 crypto).

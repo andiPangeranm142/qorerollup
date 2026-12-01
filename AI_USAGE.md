@@ -91,16 +91,18 @@ repo was fabricated:
   The test followed OUTSIDER_TEST.md end to end but was run by the
   builder — it is a fresh-account test, not an independent outsider
   test.
-- Since then the rollup has grown to 10 settled batches (batch-0 …
-  batch-9), 8 deposits totalling 0.70 QOR, and 7 Merkle-proof
-  withdrawals totalling 0.65 QOR — all recorded in
-  `deployments/usage.json` (10 `settle` steps, 8 `deposit` steps, 7
+- Since then the rollup has grown to 11 settled batches (batch-0 …
+  batch-10), 9 deposits totalling 0.75 QOR, and 8 Merkle-proof
+  withdrawals totalling 0.70 QOR — all recorded in
+  `deployments/usage.json` (11 `settle` steps, 9 `deposit` steps, 8
   `merkle-withdraw` steps) and in the per-batch files under
-  `deployments/batches/`. The watchtower re-verifies all 10 batches on a
-  schedule (10/10 OK — see `deployments/watchtower-status.json`), and the
+  `deployments/batches/`. The watchtower re-verifies all 11 batches on a
+  schedule (11/11 OK — see `deployments/watchtower-status.json`), and the
   deposit watcher has run 400+ ingestion cycles, each recorded as a
   `deposit-watcher` step in `deployments/usage.json` (count them there
   for the live total — the count grows with every run).
+
+Batch #10 (1 Dec 2026) was settled by the scheduled auto-settle run itself (12:19 WIB) with no operator involved — the first batch settled entirely by the scheduler. Settle tx `0x84742009177a528af828d8323d95166af2cd1ebab9cb9d4e757043861b7fdee5`, block 11069969; the 0.05 QOR deposit it credited was then withdrawn in full by the depositor with a Merkle proof (withdrawal #8, tx `0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d`, block 11070127).
 
 Anyone can re-verify the evidence: the batch files contain everything
 needed to recompute the commitments, replay the state transitions, and
