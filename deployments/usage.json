@@ -11300,6 +11300,79 @@
       "pendingUqor": "0",
       "creditedUqor": "700000",
       "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-12-01T03:07:33.801Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11063053,
+      "toBlock": 11064290,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-12-01T03:08:46.283Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11064291,
+      "toBlock": 11064340,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "700000",
+      "totalDepositedUqor": "700000"
+    },
+    {
+      "at": "2026-12-01T03:16:29.281Z",
+      "command": "deposit",
+      "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
+      "amountUqor": "50000",
+      "tx": "0xd36d7ab6b33a236afa3f1630dca136430fec258e3affe90699fae417c1a539dd",
+      "cosmosTx": "DBF558C14BE329A342A62B463280460EF9C5554B4594A2B6C79B3907E4A8C5A6",
+      "block": 11064658
+    },
+    {
+      "at": "2026-12-01T03:37:34.019Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11064341,
+      "toBlock": 11065523,
+      "eventsFound": 1,
+      "newDeposits": [
+        {
+          "depositor": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
+          "amountUqor": "50000",
+          "tx": "0xd36d7ab6b33a236afa3f1630dca136430fec258e3affe90699fae417c1a539dd",
+          "cosmosTx": "DBF558C14BE329A342A62B463280460EF9C5554B4594A2B6C79B3907E4A8C5A6",
+          "block": 11064658
+        }
+      ],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 1,
+      "pendingUqor": "50000",
+      "creditedUqor": "750000",
+      "totalDepositedUqor": "750000"
+    },
+    {
+      "at": "2026-12-01T04:07:41.818Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11065524,
+      "toBlock": 11066763,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 1,
+      "pendingUqor": "50000",
+      "creditedUqor": "750000",
+      "totalDepositedUqor": "750000"
     }
   ]
 }
