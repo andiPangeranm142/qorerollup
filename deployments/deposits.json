@@ -127,13 +127,14 @@
       "tx": "0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7",
       "block": 11131355,
       "logIndex": 1,
-      "status": "pending",
-      "creditedInBatch": null,
+      "status": "settled",
+      "creditedInBatch": 11,
       "recordedAt": "2026-12-02T06:37:33.733Z",
-      "cosmosTx": "EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5"
+      "cosmosTx": "EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5",
+      "creditedAt": "2026-12-02T11:30:38.443Z"
     }
   ],
-  "lastProcessedBlock": 11143160,
+  "lastProcessedBlock": 11146858,
   "network": "qorechain-diana",
   "note": "Deposit watcher state (scripts/deposit-watcher.ts). Deposits are identified by (transaction hash, log index); a deposit already recorded here is never credited again, however often the watcher re-scans. Statuses: pending (seen on-chain, awaiting the next settle), settled (credited by a batch), genesis (credited by hand before the watcher existed), skipped (seen but not creditable — e.g. a non-whole-uqor amount; funds stay in the contract)."
 }

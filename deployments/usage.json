@@ -12479,6 +12479,48 @@
       "receiptStatus": "success",
       "enqueuedTinyTx": false,
       "windowOpened": false
+    },
+    {
+      "at": "2026-12-02T11:37:32.776Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11143947,
+      "toBlock": 11144396,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
+    },
+    {
+      "at": "2026-12-02T12:07:34.530Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11144397,
+      "toBlock": 11145629,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
+    },
+    {
+      "at": "2026-12-02T12:37:37.922Z",
+      "command": "deposit-watcher",
+      "fromBlock": 11145630,
+      "toBlock": 11146858,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
     }
   ]
 }
