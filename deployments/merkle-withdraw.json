@@ -1,25 +1,24 @@
 {
-  "at": "2026-12-01T05:29:21.083Z",
-  "network": "qorechain-diana",
-  "chainId": 9800,
-  "contract": "0xb54a8bd2dfffa9f3b8a23c3b4e663fe31667d708",
+  "at": "2026-12-02T14:25:31.366Z",
   "command": "merkle-withdraw",
   "note": "Merkle-proof withdrawal against a settled batch state root — no sequencer involvement.",
-  "batchId": 10,
-  "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
-  "balanceUqor": "200000",
+  "batchId": 11,
+  "account": "0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765",
+  "balanceUqor": "50000",
   "amountUqor": "50000",
   "nonce": 0,
-  "leaf": "0x23ab0996fcb0fd42ae9183736e26731ee22b1c1a5aebf2a035537af7dfdf5dc4",
+  "leaf": "0xeceac6f7324cc41da779a3ad0827d15cdb942f0bf6978504c972e75da0ececd2",
   "proof": [
-    "0x7decff41fcad39b9806e87a32588267b2e764bc849e7b7ea78a71ab148139ef4"
+    "0x23ab0996fcb0fd42ae9183736e26731ee22b1c1a5aebf2a035537af7dfdf5dc4",
+    "0x343dba1d2f0ca3f1f9ab6afc11a1d00b525a17c915f34902abc84ae05d47f457"
   ],
-  "proofSteps": 1,
-  "stateRoot": "0xc392f01bd6f817c52db9cd98d9e694d171741933915c0b11f6feef203e63b917",
-  "withdrawnBefore": "150000",
-  "withdrawnAfter": "200000",
-  "tx": "0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d",
-  "cosmosTx": "13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3",
-  "block": 11070127,
-  "receiptStatus": "success"
+  "proofSteps": 2,
+  "stateRoot": "0x62506b86c4d5df674e02563417ebc68837136029cfccd9a751ec7470ae7a1007",
+  "withdrawnBefore": "0",
+  "withdrawnAfter": "50000",
+  "tx": "0x75f9a98c0ff03cbef6c87810c07fd12c3af375fc7038961d00cf57883359d68e",
+  "cosmosTx": "BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8",
+  "block": 11145184,
+  "receiptStatus": "success",
+  "outsider": true
 }
