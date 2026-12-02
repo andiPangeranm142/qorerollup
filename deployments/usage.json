@@ -12264,6 +12264,16 @@
       "totalDepositedUqor": "750000"
     },
     {
+      "at": "2026-12-02T06:20:08.002Z",
+      "command": "deposit",
+      "account": "0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765",
+      "amountUqor": "50000",
+      "tx": "0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7",
+      "cosmosTx": "EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5",
+      "block": 11131355,
+      "outsider": true
+    },
+    {
       "at": "2026-12-02T06:37:35.065Z",
       "command": "deposit-watcher",
       "fromBlock": 11130837,

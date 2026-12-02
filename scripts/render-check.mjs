@@ -120,14 +120,14 @@ const checks = {
   "no v1 contract": !text.includes("0x96051b69"),
   "no nullifier text": !text.toLowerCase().includes("nullifier"),
   // Live values, read from the chain at render time — update these when a
-  // new batch lands (batch #10 settled 1 Dec 2026 by the scheduled
-  // auto-settle run; withdrawal #8 1 Dec: 11 / 0.75 / 0.70, balance 0.05).
-  // The batch CARDS below come from the evidence file (11 batches merged).
-  "batchCount 11": batchCountValue === "11",
-  "last batch id 10": lastBatchValue === "10",
-  "11 batch cards": batchCards === 11,
-  "total deposited 0.75 QOR": depositedValue === "0.75 QOR",
-  "total withdrawn 0.7 QOR": withdrawnValue === "0.7 QOR",
+  // new batch lands (batch #11 settled 2 Dec 2026 by the scheduled
+  // auto-settle run; withdrawal #9 2 Dec: 12 / 0.8 / 0.75, balance 0.05).
+  // The batch CARDS below come from the evidence file (12 batches merged).
+  "batchCount 12": batchCountValue === "12",
+  "last batch id 11": lastBatchValue === "11",
+  "12 batch cards": batchCards === 12,
+  "total deposited 0.8 QOR": depositedValue === "0.8 QOR",
+  "total withdrawn 0.75 QOR": withdrawnValue === "0.75 QOR",
   "deployer deposit 0.4 QOR": deployerDepositValue === "0.4 QOR",
   "contract balance 0.05 QOR": contractBalanceValue === "0.05 QOR",
   "150 Hardhat tests": text.includes("150 Hardhat tests"),
@@ -152,20 +152,22 @@ const checks = {
   "watchtower live-status line (live file or embedded fallback)":
     text.includes("Live status — last run") ||
     text.includes("Live watchtower status unavailable"),
-  "watchtower latest batch #10 OK": text.includes("Latest batch #10: ✓ OK"),
+  "watchtower latest batch #11 OK": text.includes("Latest batch #11: ✓ OK"),
   "watchtower ALL BATCHES OK": text.includes("ALL BATCHES OK"),
-  "watchtower 11/11": text.includes("11/11 batches verified"),
+  "watchtower 12/12": text.includes("12/12 batches verified"),
   "tamper-catch demo": text.includes("Tamper-catch demo"),
   "tamper failed on 8 checks": text.includes("8 independent checks"),
   "merkle-proof withdrawal section": text.includes("Merkle-proof withdrawal"),
-  "merkle section shows real data (not placeholder)":
+  "merkle section shows the outsider withdrawal (not placeholder)":
     text.includes("Merkle leaf") &&
-    text.includes("0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30") &&
+    text.includes("0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765") &&
+    text.includes("independent outsider — Maskur, volunteer tester") &&
     !text.includes("Coming in v2"),
-  "merkle withdraw account is the fresh test account (batch #9 cycle)":
-    text.includes("0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30") &&
-    text.includes("fresh test account") &&
-    text.includes("not an independent outsider"),
+  "merkle withdraw account is the independent outsider (batch #11)":
+    text.includes("0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765") &&
+    text.includes("against batch #11") &&
+    text.includes("2-element Merkle proof") &&
+    text.includes("the independent outsider (Maskur — volunteer tester)"),
   "cycle still lists batch #7 withdrawal":
     text.includes("batch #7") && text.includes("4-element Merkle proof"),
   "cycle shows the fresh-account withdrawal (honest label)":
@@ -182,8 +184,8 @@ const checks = {
     text.includes("Genesis funding") && !text.includes("not auto-credited"),
   "first-cycle user withdrawal still shown":
     text.includes("Merkle-proof withdrawal — 0.05 QOR"),
-  "balances total conserved from 0.75 QOR":
-    text.includes("conserved from the 0.75 QOR deposited"),
+  "balances total conserved from 0.8 QOR":
+    text.includes("conserved from the 0.8 QOR deposited"),
   "double-withdraw revert": text.includes("ZeroWithdraw"),
   "tampered-proof revert": text.includes("InvalidMerkleProof"),
   "forged batch reverted": text.includes("REVERTED on-chain"),

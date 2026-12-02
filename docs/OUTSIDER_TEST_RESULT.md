@@ -19,7 +19,7 @@ limit exceeded.
 
 | Step | Evidence |
 | --- | --- |
-| Deposit 0.05 QOR | EVM tx `0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7`, block 11131355, from fresh wallet `0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765` |
+| Deposit 0.05 QOR | EVM tx `0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7`, Cosmos `EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5`, block 11131355, from fresh wallet `0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765` |
 | Settle (batch #11) | Scheduled 18:19 WIB auto-settle run, hands-off. EVM tx `0x38e33ff968b1cf9cb8a973de4a72b8ad94df12d59dbb9bc5f0c8be29efba0738`, Cosmos `67B76D2D5F5617648A6FC2433275F7B8FCD79BB3023F62333107BC0E7071BD8D`, block 11144111. First attempt failed on a testnet RPC error; batchCount re-checked (still 11), retried after 2 minutes, succeeded. No double-settle. |
 | Withdraw 0.05 QOR | Merkle-proof withdrawal against batch #11 state root, no sequencer involvement. EVM tx `0x75f9a98c0ff03cbef6c87810c07fd12c3af375fc7038961d00cf57883359d68e`, Cosmos `BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8`, block 11145184. `withdrawnAmount` for the tester is 50,000 uqor. |
 

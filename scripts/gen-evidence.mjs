@@ -38,15 +38,16 @@ const step = (command) => usage.steps.find((s) => s.command === command);
 const settles = usage.steps.filter((s) => s.command === "settle");
 // ALL deposit steps (the 0.3 QOR genesis deposit, the 0.1 QOR
 // auto-credit-cycle deposit, the 0.05 QOR fresh-account-test
-// deposit): totals must SUM them, not take the first.
+// deposits, and the 0.05 QOR independent outsider deposit): totals
+// must SUM them, not take the first.
 const depositSteps = usage.steps.filter((s) => s.command === "deposit");
 const deposit = depositSteps[0];
 // v2: withdrawals are Merkle-proof withdrawals (command "merkle-withdraw",
 // no withdrawalId); fall back to the v1 "withdraw" step for old usage logs.
-// There are seven of them now (user 0.05 QOR + deployer 0.3 QOR +
+// There are nine of them now (user 0.05 QOR + deployer 0.3 QOR +
 // outsider-sim 0.05 QOR + fresh1 0.05 QOR + fresh2 0.05 QOR +
-// fresh3 0.05 QOR + fresh1 0.1 QOR): totals must SUM them, and the cycle
-// shows all seven.
+// fresh3 0.05 QOR + fresh1 0.1 QOR + fresh1 0.05 QOR + Maskur
+// 0.05 QOR): totals must SUM them, and the cycle shows all nine.
 const withdrawSteps = usage.steps.filter(
   (s) => s.command === "merkle-withdraw" || s.command === "withdraw",
 );

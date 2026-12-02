@@ -168,11 +168,11 @@ export const EVIDENCE: Evidence = {
   "explorerContract": "https://explore.qore.network/address/0xb54a8bd2dfffa9f3b8a23c3b4e663fe31667d708",
   "explorerDeployTx": "https://explore.qore.network/tx/5DFEEF53AEFBD5F23FA3DA9DC6F47D7168B5A91DEB75843211CA4470E4713510",
   "totals": {
-    "batchCount": 11,
-    "totalDepositedUqor": "750000",
-    "totalWithdrawnUqor": "700000",
+    "batchCount": 12,
+    "totalDepositedUqor": "800000",
+    "totalWithdrawnUqor": "750000",
     "deployerDepositUqor": "400000",
-    "finalStateRoot": "0xc392f01bd6f817c52db9cd98d9e694d171741933915c0b11f6feef203e63b917"
+    "finalStateRoot": "0x62506b86c4d5df674e02563417ebc68837136029cfccd9a751ec7470ae7a1007"
   },
   "balances": {
     "0x0140a056ee37d5240b0397ecdf1347da80e33b9f": "300000",
@@ -183,7 +183,8 @@ export const EVIDENCE: Evidence = {
     "0x2837cac00ec6bf9d6334ba717e4d8b1f50c5837f": "50000",
     "0xd83610d6901d7c1afc1fd749665d01eef9bedb30": "200000",
     "0x8b58b1bc07587ab88734f18ded398682cb8228d6": "50000",
-    "0xaf9ed7049d664b805bcd866a44ba3cc2725f1ded": "50000"
+    "0xaf9ed7049d664b805bcd866a44ba3cc2725f1ded": "50000",
+    "0xfdfa7e53039ca7a69573c58dab6fcfebab104765": "50000"
   },
   "batches": [
     {
@@ -636,6 +637,52 @@ export const EVIDENCE: Evidence = {
         "0x8b58b1bc07587ab88734f18ded398682cb8228d6": "50000",
         "0xaf9ed7049d664b805bcd866a44ba3cc2725f1ded": "50000"
       }
+    },
+    {
+      "batchId": 11,
+      "txCount": 1,
+      "stateRoot": "0x62506b86c4d5df674e02563417ebc68837136029cfccd9a751ec7470ae7a1007",
+      "prevStateRoot": "0xc392f01bd6f817c52db9cd98d9e694d171741933915c0b11f6feef203e63b917",
+      "txDataCommitment": "0x316bd2b48b33b57bc4d31975c07654643baf3e2fc2cf4d16e76739429032580c",
+      "encryptedDataHash": "0xa0e78d4257825a395b86d662c640bd224f70049e3d4e2cf3941c8cd372ded807",
+      "digest": "0xcdf94772e42cf1dd4027dc96ecf4dfcd8538881875180999f31d0efa8985c039",
+      "receiptHash": "0x224bfe764e458067b040aaa0aff77f6b496cc77ae0fe7a3c887125f4ce398f38",
+      "submitTx": "0x38e33ff968b1cf9cb8a973de4a72b8ad94df12d59dbb9bc5f0c8be29efba0738",
+      "cosmosTx": "67B76D2D5F5617648A6FC2433275F7B8FCD79BB3023F62333107BC0E7071BD8D",
+      "block": 11144111,
+      "settledAt": "2026-12-02T11:30:38.409Z",
+      "signatureBytes": 4627,
+      "kemCiphertextBytes": 1568,
+      "sealedBlobBytes": 347,
+      "txs": [
+        {
+          "from": "0x0140a056ee37D5240b0397eCdF1347Da80E33b9f",
+          "to": "0x0140a056ee37D5240b0397eCdF1347Da80E33b9f",
+          "amountUqor": "1",
+          "nonce": 11
+        }
+      ],
+      "deposits": [
+        {
+          "depositor": "0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765",
+          "amountUqor": "50000",
+          "tx": "0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7",
+          "cosmosTx": "EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5",
+          "block": 11131355
+        }
+      ],
+      "balancesAfter": {
+        "0x0140a056ee37d5240b0397ecdf1347da80e33b9f": "300000",
+        "0x29cb5abd4309b5a83a6a66e95cbda1d88f060d4f": "60000",
+        "0x1111111111111111111111111111111111111111": "15000",
+        "0x2222222222222222222222222222222222222222": "10000",
+        "0x3333333333333333333333333333333333333333": "15000",
+        "0x2837cac00ec6bf9d6334ba717e4d8b1f50c5837f": "50000",
+        "0xd83610d6901d7c1afc1fd749665d01eef9bedb30": "200000",
+        "0x8b58b1bc07587ab88734f18ded398682cb8228d6": "50000",
+        "0xaf9ed7049d664b805bcd866a44ba3cc2725f1ded": "50000",
+        "0xfdfa7e53039ca7a69573c58dab6fcfebab104765": "50000"
+      }
     }
   ],
   "cycle": {
@@ -715,6 +762,13 @@ export const EVIDENCE: Evidence = {
         "tx": "0xd36d7ab6b33a236afa3f1630dca136430fec258e3affe90699fae417c1a539dd",
         "cosmosTx": "DBF558C14BE329A342A62B463280460EF9C5554B4594A2B6C79B3907E4A8C5A6",
         "block": 11064658
+      },
+      {
+        "at": "2026-12-02T06:20:08.002Z",
+        "amountUqor": "50000",
+        "tx": "0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7",
+        "cosmosTx": "EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5",
+        "block": 11131355
       }
     ],
     "withdraw": {
@@ -813,6 +867,17 @@ export const EVIDENCE: Evidence = {
         "tx": "0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d",
         "cosmosTx": "13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3",
         "block": 11070127
+      },
+      {
+        "at": "2026-12-02T14:25:31.366Z",
+        "amountUqor": "50000",
+        "account": "0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765",
+        "batchId": 11,
+        "leaf": "0xeceac6f7324cc41da779a3ad0827d15cdb942f0bf6978504c972e75da0ececd2",
+        "proofSteps": 2,
+        "tx": "0x75f9a98c0ff03cbef6c87810c07fd12c3af375fc7038961d00cf57883359d68e",
+        "cosmosTx": "BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8",
+        "block": 11145184
       }
     ],
     "reverts": [
@@ -911,9 +976,9 @@ export const EVIDENCE: Evidence = {
   },
   "watchtower": {
     "latest": {
-      "at": "2026-12-01T05:38:14.349Z",
+      "at": "2026-12-02T14:09:52.574Z",
       "allOk": true,
-      "batchCount": 11,
+      "batchCount": 12,
       "decryptCheck": "enabled",
       "results": [
         {
@@ -970,6 +1035,11 @@ export const EVIDENCE: Evidence = {
           "batchId": 10,
           "ok": true,
           "failures": []
+        },
+        {
+          "batchId": 11,
+          "ok": true,
+          "failures": []
         }
       ],
       "depositChecks": {
@@ -1017,21 +1087,22 @@ export const EVIDENCE: Evidence = {
     "publicKeyPrefix": "0x56a1a674b07c58644adc63bb53e2c144"
   },
   "merkleWithdraw": {
-    "at": "2026-12-01T05:29:21.083Z",
-    "batchId": 10,
-    "account": "0xD83610d6901d7C1aFC1fD749665D01EeF9bedb30",
-    "stateRoot": "0xc392f01bd6f817c52db9cd98d9e694d171741933915c0b11f6feef203e63b917",
-    "leaf": "0x23ab0996fcb0fd42ae9183736e26731ee22b1c1a5aebf2a035537af7dfdf5dc4",
+    "at": "2026-12-02T14:25:31.366Z",
+    "batchId": 11,
+    "account": "0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765",
+    "stateRoot": "0x62506b86c4d5df674e02563417ebc68837136029cfccd9a751ec7470ae7a1007",
+    "leaf": "0xeceac6f7324cc41da779a3ad0827d15cdb942f0bf6978504c972e75da0ececd2",
     "proof": [
-      "0x7decff41fcad39b9806e87a32588267b2e764bc849e7b7ea78a71ab148139ef4"
+      "0x23ab0996fcb0fd42ae9183736e26731ee22b1c1a5aebf2a035537af7dfdf5dc4",
+      "0x343dba1d2f0ca3f1f9ab6afc11a1d00b525a17c915f34902abc84ae05d47f457"
     ],
-    "proofSteps": 1,
+    "proofSteps": 2,
     "amountUqor": "50000",
-    "withdrawnBefore": "150000",
-    "withdrawnAfter": "200000",
-    "tx": "0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d",
-    "cosmosTx": "13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3",
-    "block": 11070127,
+    "withdrawnBefore": "0",
+    "withdrawnAfter": "50000",
+    "tx": "0x75f9a98c0ff03cbef6c87810c07fd12c3af375fc7038961d00cf57883359d68e",
+    "cosmosTx": "BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8",
+    "block": 11145184,
     "note": "Merkle-proof withdrawal against a settled batch state root — no sequencer involvement."
   }
 };

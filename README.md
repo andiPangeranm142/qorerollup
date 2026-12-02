@@ -4,11 +4,12 @@ A minimal post-quantum rollup on QoreChain — a Protocol Builders entry
 for the QoreChain Developer Fest ("Build Before Q-Day").
 
 **Status:** live on the Diana testnet (v2). Settlement contract
-deployed, 11 batches settled with ML-DSA-87 signatures verified
+deployed, 12 batches settled with ML-DSA-87 signatures verified
 on-chain, L1 deposits flow into rollup balances automatically via the
 deposit watcher (no hand-seeding), a Merkle-proof withdrawal of
-0.3 QOR closed the auto-deposit cycle, four fresh-account
-deposit → batch → withdraw cycles completed end to end,
+0.3 QOR closed the auto-deposit cycle, six fresh-account
+deposit → batch → withdraw cycles completed end to end, plus a
+genuine independent outsider cycle (Maskur, batch #11),
 double-withdraw, tampered-proof, forged-batch, replay,
 wrong-account and stale-batch attacks all reverted on-chain, and
 the watchtower verifies all batches clean — including the deposit
@@ -16,7 +17,7 @@ credit check.
 
 - Project page: https://build.qorechain.io/p/qorerollup
 - Demo site: https://andipangeranm142.github.io/qorerollup/
-- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 11 settled now; eight full cycles including six fresh-account cycles, Merkle-proof
+- Demo video: [docs/demo.mp4](docs/demo.mp4) (2:58, narrated in English — 8 batches at recording, 12 settled now; nine full cycles including six fresh-account cycles and one independent outsider cycle, Merkle-proof
   withdrawal, six reverted attacks, watchtower, auto-settle). Also on YouTube:
   https://www.youtube.com/watch?v=kd2eNNlbx64
 
@@ -91,7 +92,7 @@ settles them on the QoreChain Diana testnet with post-quantum security:
   (`keccak256("QoreRollup.receipt", chainid, contract, batchId,
   stateRoot, txDataCommitment)`), emitted in `BatchSettled` and
   re-verified by the watchtower.
-- [x] Watchtower — `npm run watchtower` verifies all 11 batches OK
+- [x] Watchtower — `npm run watchtower` verifies all 12 batches OK
   (signature, state replay, Merkle tree + proofs, receipt, decrypt
   check, genesis-funding cross-check, deposit credit check — every
   credited deposit matched against the on-chain `Deposited` logs,
@@ -188,13 +189,22 @@ ciphertexts): [deployments/batches/](deployments/batches/).
 | Deposit (fresh-account test, 28 Nov) | 0.05 QOR from the first fresh account (`0xD836…bdb30`) — third deposit, picked up by the deposit watcher and credited by batch #9 | `0xcc6dc4d223b11d85ec3651aae139170402332d15c06f41310e4504136553fded` | [`84A120C05586CC7365BB39EC5DD92E215ED7B803E39954C784176F698B61F0F4`](https://explore.qore.network/tx/84A120C05586CC7365BB39EC5DD92E215ED7B803E39954C784176F698B61F0F4) | 10923096 | Success |
 | Batch #9 | 1 deposit (50,000 uqor, auto-credited) + 1 tx: sequencer self-transfer, 1 uqor (9 leaves) | `0xcc046c678ab9fb35d341aa167c3f3c5516912dcbbe96d7a0f9e1048858d2e449` | [`BB1851CA80F0217733A8600BD9066E7C900A9B96023CE92B0A4FB08F78A30136`](https://explore.qore.network/tx/BB1851CA80F0217733A8600BD9066E7C900A9B96023CE92B0A4FB08F78A30136) | 10923275 | Success |
 | **Merkle withdrawal (fresh-account test, 29 Nov)** | **Fresh account withdraws 0.1 QOR with a 1-element Merkle proof against batch #9 — the remainder of its 0.15 QOR leaf balance (0.05 QOR already withdrawn against batch #5); no sequencer involvement** | `0x661d353940c0428c404dc3624e207e9a1bb3e06f919b3c922cee35f41ef9dc09` | [`DC8FD28BBBE660DF03D9A221D4AC0BAEE360DB82F0B5630716EA199512A87C89`](https://explore.qore.network/tx/DC8FD28BBBE660DF03D9A221D4AC0BAEE360DB82F0B5630716EA199512A87C89) | 10935195 | Success |
+| Deposit (fresh-account test, 1 Dec) | 0.05 QOR from the first fresh account (`0xD836…bdb30`) — fourth deposit, picked up by the deposit watcher and credited by batch #10 | `0xd36d7ab6b33a236afa3f1630dca136430fec258e3affe90699fae417c1a539dd` | [`DBF558C14BE329A342A62B463280460EF9C5554B4594A2B6C79B3907E4A8C5A6`](https://explore.qore.network/tx/DBF558C14BE329A342A62B463280460EF9C5554B4594A2B6C79B3907E4A8C5A6) | 11064658 | Success |
+| Batch #10 | 1 deposit (50,000 uqor, auto-credited) + 1 tx: sequencer self-transfer, 1 uqor (9 leaves) — settled by the scheduled auto-settle run, the first batch settled entirely by the scheduler | `0x84742009177a528af828d8323d95166af2cd1ebab9cb9d4e757043861b7fdee5` | [`6AF476DCA99CA09DBC7FCE90827302A341BBFB8AEE31AF901A57F28DEAE8667E`](https://explore.qore.network/tx/6AF476DCA99CA09DBC7FCE90827302A341BBFB8AEE31AF901A57F28DEAE8667E) | 11069969 | Success |
+| **Merkle withdrawal (fresh-account test, 1 Dec)** | **Fresh account withdraws 0.05 QOR with a 1-element Merkle proof against batch #10 — the remainder of its 0.20 QOR leaf balance (0.05 QOR against batch #5 + 0.1 QOR against batch #9); no sequencer involvement** | `0x016e84c7d6c6442e140f2ddc660ceb818e2d76266d60d369272513f32d1cb44d` | [`13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3`](https://explore.qore.network/tx/13875070B9B23DD7FCEE96F9E9B825BC4262301EB21A09FF71DA55BF5EE33AB3) | 11070127 | Success |
+| Deposit (independent outsider test, 2 Dec) | 0.05 QOR from Maskur (`0xFDfa…765`), an independent volunteer tester — picked up by the deposit watcher and credited by batch #11 | `0x9e69d2854066e3fdfbd171ab53a1452452d61d7854c75db34be235103745f6f7` | [`EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5`](https://explore.qore.network/tx/EA9D0A5AD02CD08A234563A263C2ACB0CD8DFC07B5E41813212AAFE4A04CEEB5) | 11131355 | Success |
+| Batch #11 | 1 deposit (50,000 uqor, auto-credited) + 1 tx: sequencer self-transfer, 1 uqor (10 leaves) — settled by the scheduled auto-settle run | `0x38e33ff968b1cf9cb8a973de4a72b8ad94df12d59dbb9bc5f0c8be29efba0738` | [`67B76D2D5F5617648A6FC2433275F7B8FCD79BB3023F62333107BC0E7071BD8D`](https://explore.qore.network/tx/67B76D2D5F5617648A6FC2433275F7B8FCD79BB3023F62333107BC0E7071BD8D) | 11144111 | Success |
+| **Merkle withdrawal (independent outsider test, 2 Dec)** | **Maskur withdraws 0.05 QOR with a 2-element Merkle proof against batch #11 — his full leaf balance; no sequencer involvement** | `0x75f9a98c0ff03cbef6c87810c07fd12c3af375fc7038961d00cf57883359d68e` | [`BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8`](https://explore.qore.network/tx/BBBBC8C76E61349E2750520CA7D9E4A1693FE2B1B1FC85B3F6ED5D03F7622FC8) | 11145184 | Success |
 
 Note on the fresh-account tests (17–18 Nov and 26–29 Nov 2026): the deposits,
 batches #4–#9 and withdrawals above followed
 [OUTSIDER_TEST.md](OUTSIDER_TEST.md) end to end, but were run by the
 builder with fresh wallets — these are fresh-account tests, NOT
-independent outsider tests. A genuinely independent tester has not
-tried the project yet.
+independent outsider tests. On 2 Dec 2026 a genuinely independent
+tester completed the full test: Maskur — a friend of the team, not a
+builder — deposited 0.05 QOR, batch #11 settled it, and he withdrew
+the full 0.05 QOR with a Merkle proof. Full record:
+[docs/OUTSIDER_TEST_RESULT.md](docs/OUTSIDER_TEST_RESULT.md).
 
 Every transaction above has two hash forms: the EVM hash (as returned
 by the RPC) and the Cosmos/native hash (as shown by the explorer — the
@@ -202,21 +212,22 @@ explorer links use it). The same hashes are recorded in
 [deployments/usage.json](deployments/usage.json) and
 [deployments/testnet.json](deployments/testnet.json).
 
-Final on-chain state (verified by independent read): `batchCount` 11,
-`totalDeposited` 0.75 QOR, `totalWithdrawn` 0.70 QOR,
+Final on-chain state (verified by independent read): `batchCount` 12,
+`totalDeposited` 0.80 QOR, `totalWithdrawn` 0.75 QOR,
 `withdrawnAmount[deployer]` 300,000 uqor, `withdrawnAmount[user]`
 50,000 uqor, `withdrawnAmount[outsider-sim]` 50,000 uqor,
 `withdrawnAmount[fresh1]` 200,000 uqor (0.05 QOR against batch #5 +
 0.1 QOR against batch #9 + 0.05 QOR against batch #10), `withdrawnAmount[fresh2]` 50,000 uqor,
-`withdrawnAmount[fresh3]` 50,000 uqor,
+`withdrawnAmount[fresh3]` 50,000 uqor, `withdrawnAmount[Maskur]` 50,000 uqor,
 `deposits[deployer]` 0.4 QOR, `deposits[each fresh test account]`
 0.05 QOR — except `0xD836…bedb30`, now 0.20 QOR after its fourth 0.05 QOR
-deposit in batch #10 (1 Dec) — (v2 withdrawals do not touch the L1 deposit
+deposit in batch #10 (1 Dec) — `deposits[Maskur]` 0.05 QOR (independent outsider,
+batch #11) — (v2 withdrawals do not touch the L1 deposit
 ledger), contract balance 0.05 QOR. Final rollup balances: deployer 300,000
 uqor, user wallet 60,000, `0x1111…1111` 15,000,
-`0x2222…2222` 10,000, `0x3333…3333` 15,000, each fresh test account
+`0x2222…2222` 10,000, `0x3333…3333` 15,000, outsider-sim 50,000, each fresh test account
 50,000 — except `0xD836…bedb30` at 200,000 after its fourth deposit in
-batch #10 — (total 750,000 — conserved from the 0.75 QOR deposited).
+batch #10 — and Maskur (independent outsider) 50,000 (total 800,000 — conserved from the 0.80 QOR deposited).
 Solvency: the remaining withdrawable amounts (leaf balance minus
 `withdrawnAmount` per account) total exactly 50,000 uqor — the
 contract's balance.
@@ -272,12 +283,12 @@ can be checked independently:
    10303817, 10303828 and 10303835.
 2. **Check the contract state.** Open the settlement contract
    `0xb54a8bd2dfffa9f3b8a23c3b4e663fe31667d708` on the explorer
-   (Testnet): `batchCount` 11, `totalDeposited` 0.75 QOR,
-   `totalWithdrawn` 0.70 QOR, contract balance 0.05 QOR.
+   (Testnet): `batchCount` 12, `totalDeposited` 0.80 QOR,
+   `totalWithdrawn` 0.75 QOR, contract balance 0.05 QOR.
 3. **Re-run the tests.** `npm install && npm test` — 150 tests pass
    (Hardhat; the contract tests run against mock precompiles, the
    off-chain tests use real ML-DSA-87 and ML-KEM-1024 crypto).
-4. **Re-run the watchtower.** `npm run watchtower` re-verifies all 10
+4. **Re-run the watchtower.** `npm run watchtower` re-verifies all 12
    settled batches against the on-chain records — signatures, state
    replay, Merkle trees and proofs, receipts, decrypt check, and the
    deposit credit checks — and prints ALL BATCHES OK. It needs only

@@ -453,14 +453,19 @@ export function App() {
   // The withdrawers so far: the deployer, the independent user
   // wallet (first Merkle withdrawal, batch #2), the outsider-simulation
   // wallet (batch #4, builder-run), and three fresh test accounts
-  // (fresh1 batches #5 and #9, fresh2 batch #6, fresh3 batch #7 —
-  // all builder-run tests, NOT independent outsiders).
+  // (fresh1 batches #5, #9 and #10, fresh2 batch #6, fresh3 batch #7 —
+  // all builder-run tests, NOT independent outsiders), plus the
+  // independent outsider Maskur (batch #11 — a genuine outsider test,
+  // run by the volunteer himself with his own agent).
   const USER_WALLET = "0x29cb5abd4309b5a83a6a66e95cbda1d88f060d4f";
+  // The independent outsider tester (batch #11) — NOT a builder-run test.
+  const MASKUR_WALLET = "0xfdfa7e53039ca7a69573c58dab6fcfebab104765";
   const withdrawerLabel = (account: string | null) => {
     if (!account) return "an unknown account";
     const a = account.toLowerCase();
     if (a === EVIDENCE.deployer.toLowerCase()) return "the deployer";
     if (a === USER_WALLET) return "the independent user wallet";
+    if (a === MASKUR_WALLET) return "the independent outsider (Maskur — volunteer tester)";
     return "a fresh test account (builder-run test)";
   };
 
@@ -680,7 +685,8 @@ export function App() {
           Every step below is a real transaction on the Diana testnet, in chronological
           order — the genesis cycle first, then the auto-credit cycle (deposit 0.1 QOR →
           batch #3 → deployer withdrawal), then six fresh-account cycles (batches #4–#7,
-          #9 and #10). Eight full cycles in total.
+          #9 and #10), then the independent outsider cycle (Maskur&apos;s 0.05 QOR deposit →
+          batch #11 → Merkle withdrawal). Nine full cycles in total.
         </p>
         <ol className="cycle">
           {cycleSteps.map((step) => {
@@ -917,7 +923,9 @@ export function App() {
                       ? "(the deployer — withdrawing its own leaf; the withdrawal path makes no sequencer call)"
                       : EVIDENCE.merkleWithdraw.account.toLowerCase() === USER_WALLET
                         ? "(independent user wallet — not the sequencer)"
-                        : "(fresh test account — not the sequencer; builder-run test, not an independent outsider)"}
+                        : EVIDENCE.merkleWithdraw.account.toLowerCase() === MASKUR_WALLET
+                          ? "(independent outsider — Maskur, volunteer tester; not the sequencer)"
+                          : "(fresh test account — not the sequencer; builder-run test, not an independent outsider)"}
                   </dd>
                 </div>
               )}
