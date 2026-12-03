@@ -35,7 +35,23 @@ limit exceeded.
 ## Screenshots
 
 The tester shared screenshots of his chat with his agent (deposit/batch
-status, wallet and faucet, monitoring schedule). They are **not** in this
-repo yet: publication needs the tester's consent first, because the repo is
-public and the screenshots show his chat. On-chain evidence above is primary;
-the screenshots are the human story, added only if he agrees.
+status, wallet and faucet, monitoring schedule). Published here with his
+consent (given via the project owner, 3 December 2026). On-chain evidence
+above is primary; the screenshots are the human story.
+
+- [`docs/outsider-test/01-deposit-waiting.jpg`](outsider-test/01-deposit-waiting.jpg) —
+  kowi reports the 0.05 QOR deposit is in flight, batch not settled yet:
+  last settled batch #10, watcher at block 11129661 vs the deposit at
+  block 11131355.
+- [`docs/outsider-test/02-wallet-two-addresses.jpg`](outsider-test/02-wallet-two-addresses.jpg) —
+  one mnemonic, two addresses: Cosmos
+  `qor1lha8u5crnjn6d9tnckx6km70aw43q3m9y2g46n`, EVM
+  `0xFDfa7e53039Ca7a69573c58DAb6fCfebAb104765`; the EVM address is the one
+  used for the faucet and the deposit. No mnemonic or key is shown.
+- [`docs/outsider-test/03-monitoring-schedule.jpg`](outsider-test/03-monitoring-schedule.jpg) —
+  kowi's scheduled task "Pantau batch QoreRollup": checks every 30 minutes,
+  reports the batch number when the deposit settles, stops by itself; next
+  check ~13:55 WIB, deadline 3 December 06:59 WIB.
+- [`docs/outsider-test/04-deposit-ingested.jpg`](outsider-test/04-deposit-ingested.jpg) —
+  the deposit is now in `deposits.json` (status pending), watcher at block
+  11133302; batch still #10, expected next batch #11.
