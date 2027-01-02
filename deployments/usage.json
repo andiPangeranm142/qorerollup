@@ -36243,6 +36243,48 @@
       "pendingUqor": "0",
       "creditedUqor": "800000",
       "totalDepositedUqor": "800000"
+    },
+    {
+      "at": "2027-01-02T16:07:38.639Z",
+      "command": "deposit-watcher",
+      "fromBlock": 12927389,
+      "toBlock": 12928547,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
+    },
+    {
+      "at": "2027-01-02T16:11:13.431Z",
+      "command": "deposit-watcher",
+      "fromBlock": 12928548,
+      "toBlock": 12928686,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
+    },
+    {
+      "at": "2027-01-02T16:37:38.519Z",
+      "command": "deposit-watcher",
+      "fromBlock": 12928687,
+      "toBlock": 12929707,
+      "eventsFound": 0,
+      "newDeposits": [],
+      "alreadyKnown": 0,
+      "skipped": [],
+      "pendingCount": 0,
+      "pendingUqor": "0",
+      "creditedUqor": "800000",
+      "totalDepositedUqor": "800000"
     }
   ]
 }
